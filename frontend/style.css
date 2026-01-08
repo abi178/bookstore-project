@@ -1,0 +1,102 @@
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.home-page {
+    margin:0;
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+}
+.bg-blur {
+    position: fixed;
+    inset: 0;
+    background-image: url("assets/images/home-bg.jpg");
+    background-size: cover;
+    background-position: center;
+    filter: blur(18px);
+    transform: scale(1.1);
+    z-index: -2;
+}
+.head-container {
+    position: relative;
+    display: flex;
+    flex-direction: column;  
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    gap: 2rem;
+    padding-top: 0.5rem;
+}
+.store-image {
+    max-width: 90%;
+    height: auto;
+    z-index: 1;
+}
+
+.text-banner {
+    width: 80%;
+    max-width: 700px;
+    aspect-ratio: 5/1;
+
+
+    background-image: url("assets/images/home-heading.jpg");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+    padding: 2rem;
+    z-index: 2;
+}
+.text-banner h1 {
+    margin: 0;
+    font-size: 32px;
+}
+.text-banner p {
+    margin: 10px 0; 
+    font-size: 16px;
+}
+.text-banner a {
+    margin-top: 10px;
+    text-decoration: none;
+    color: rgb(5, 54, 139);
+    font-weight: bold;
+}
+
+.books-page {
+    background-image: url("assets/images/books-bg.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.add-book-page {
+    background-image: url("assets/images/add-book-bg.jpg");
+}
+table {
+    width: 100%;
+    margin-top: 2rem;
+    background-color: rgba(255, 255, 255, 0.55);
+    backdrop-filter: blur(6px);
+    border-collapse: collapse;
+    min-height: 100vh;
+}
+
+th, td {
+    padding: 8px;
+}
+input {
+    padding: 6px;
+}
+.books-header {
+    margin-left: 11rem;
+}

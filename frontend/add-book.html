@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Book</title>
+</head>
+<body class="add-book-page">
+    
+    <h2>Add New Book</h2>
+
+    <input type="text" id="title" placeholder="Title"><br><br>
+    <input type="text" id="author" placeholder="Author"><br><br>
+    <input type="text" id="publisher" placeholder="Publisher"><br><br>
+    <input type="text" id="genre" placeholder="Genre"><br><br>
+    <input type="number" id="price" placeholder="Price"><br><br>
+    <input type="number" id="publicationYear" placeholder="Publication Year"><br><br>
+    <input type="text" id="isbn" placeholder="ISBN"><br><br>
+    <input type="text" id="language" placeholder="Language"><br><br>
+    <input type="text" id="description" placeholder="Description"><br><br>
+
+
+    <button onclick="addBook()">Save Book</button>
+    <a href="books.html">Back to Books</a>
+
+    <script>
+       const storedBook = localStorage.getItem("editBook");
+
+    if (storedBook) {
+        const book = JSON.parse(storedBook);
+
+        document.getElementById("title").value = book.title;
+        document.getElementById("author").value = book.author;
+        document.getElementById("publisher").value = book.publisher;
+        document.getElementById("genre").value = book.genre;
+        document.getElementById("price").value = book.price;
+        document.getElementById("publicationYear").value = book.publicationYear;
+        document.getElementById("isbn").value = book.isbn;
+        document.getElementById("language").value = book.language;
+        document.getElementById("description").value = book.description;
+    }
+
+    function addBook() {
+        const book = {
+            title: document.getElementById("title").value,
+            author: document.getElementById("author").value,
+            publisher: document.getElementById("publisher").value,
+            genre: document.getElementById("genre").value,
+            price: Number(document.getElementById("price").value),
+            publicationYear: Number(document.getElementById("publicationYear").value),
+            isbn: document.getElementById("isbn").value,
+            language: document.getElementById("language").value,
+            description: document.getElementById("description").value
+        };
+
+        const isEdit = storedBook !== null;
+        const method = isEdit ? "PUT" : "POST";
+        const url = isEdit
+            ? `http://localhost:8081/api/books/${JSON.parse(storedBook).id}`
+            : "http://localhost:8081/api/books";
+
+        fetch(url, {
+            method: method,
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(book)
+        })
+        .then(response => {
+            if (!response.ok) {
+                throw new Error("Save failed");
+            }
+            localStorage.removeItem("editBook");
+            window.location.href = "books.html";
+        })
+        .catch(error => alert(error.message));
+    }
+    </script>
+</body>
+</html>

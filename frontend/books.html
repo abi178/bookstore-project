@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Books</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body class="books-page">
+    <div class="books-header">
+    <h2>Available Books</h2>
+
+    <input type="text" id="search" placeholder="Search by title">
+    <button id="clearBtn">Clear</button>
+
+    <select id="sort">
+        <option value="">Sort by</option>
+        <option value="title">Title</option>
+        <option value="price">Price</option>
+    </select>
+
+    <br><br>
+    <a href="add-book.html">Add New Book</a>
+    </div>
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Author</th>
+                <th>Publisher</th>
+                <th>Genre</th>
+                <th>Price</th>
+                <th>PublicationYear</th>
+                <th>ISBN</th>
+                <th>Language</th>
+                <th>Description</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody id="bookTable"></tbody>
+    </table>
+
+    <p id="noResults" style="display: none;">No Books Found</p>
+
+    <script src="script.js"></script>
+</body>
+</html>
