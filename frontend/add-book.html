@@ -4,9 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Add Book</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body class="add-book-page">
     
+    <div class="book-add">
     <h2>Add New Book</h2>
 
     <input type="text" id="title" placeholder="Title"><br><br>
@@ -22,6 +24,9 @@
 
     <button onclick="addBook()">Save Book</button>
     <a href="books.html">Back to Books</a>
+    </div>
+    
+    <div class="side-image"></div>
 
     <script>
        const storedBook = localStorage.getItem("editBook");

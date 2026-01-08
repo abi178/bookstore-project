@@ -79,9 +79,80 @@ body {
     background-repeat: no-repeat;
 }
 
-.add-book-page {
-    background-image: url("assets/images/add-book-bg.jpg");
+
+/* mobile and tab  */
+body.add-book-page {
+    min-height: 100vh;
+
+    background-image: url("assets/images/mob-bg.jpg"); /* mobile image */
+    background-repeat: no-repeat;
+    background-size: auto 100%;
+    background-position: center;
+    background-color: rgba(129, 106, 14, 0.444);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 1rem;
 }
+
+.book-add {
+    width: 100%;
+    max-width: 420px;
+
+    padding: 2rem;
+    border-radius: 8px;
+}
+
+
+
+
+/* lap and desktop  */
+@media (min-width: 1000px) {
+
+    body.add-book-page {
+        background-image: url("assets/images/lap-bg.jpg");
+        background-size:100%;
+        background-color: rgba(113, 95, 13, 0.534);
+        background-position: center;
+        background-repeat: no-repeat;
+    }
+.book-add {
+    margin-top: 0;
+    
+}
+
+.book-add h2 {
+    margin-top: 0px;
+    text-align: center;
+}
+
+/* ===== INPUTS ===== */
+.book-add input {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 1px;
+}
+
+    
+}
+
+/* ===== BUTTONS ===== */
+.book-add button {
+    padding: 8px 12px;
+    cursor: pointer;
+}
+
+.book-add a {
+    margin-left: 10px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+
+
+
 table {
     width: 100%;
     margin-top: 2rem;
